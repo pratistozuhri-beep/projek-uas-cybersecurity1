@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Students</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1>Students</h1>
+        <form action="/add" method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="text" name="name" placeholder="Name" required>
+            <input type="number" name="age" placeholder="Age" required>
+            <input type="text" name="grade" placeholder="Grade" required>
+            <button type="submit" class="btn btn-primary">Add Student</button>
+        </form>
+        <table class="table mt-3">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Grade</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <!-- # ================soal.B,2.a rentan================== -->
+                         <!-- <td>{{ student.name|safe }}</td> -->
+                         <!-- <td>{{ student.age }}</td>
+                        <td>{{ student.grade }}</td> -->
+                    <!-- # ================soal.B,2.a rentan================== -->
+
+                    <!-- # ================soal.B,2.c ================== -->
+                     <td>{{ student.name | e }}</td> <!--ini code di perkuaat-->
+                   <!-- # ================soal.B,2.c rentan================== -->
+
+                    <!-- # ================soal.B,2.c rentan================== -->
+                    <td>{{ student.age | e }}</td> <!--ini code di perkuaat-->
+                    <!-- # ================soal.B,2.c rentan================== -->
+
+                    <!-- # ================soal.B,2.c ================== -->
+                     <td>{{ student.grade | e }}</td> <!--ini code di perkuaat-->
+                     <!-- # ================soal.B,2.c ================== -->
+
+                    <td>
+                        <a href="/edit/{{ student.id }}" class="btn btn-warning">Edit</a>
+                        <!-- <a href="/delete/{{ student.id }}" class="btn btn-danger">Delete</a> -->
+
+                        <!-- # ================soal.B,4.c penambahan method post ==================
+                        # ========== PENAMBAHAN CODE DI PERKUAT ========== -->
+                        <form action="/delete/{{ student.id }}" method="POST" style="display:inline;">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                        <!-- # ========== PENAMBAHAN CODE DI PERKUAT ========== -->
+                        <!-- # ================soal.B,4.c penambahan method post ================== -->
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
